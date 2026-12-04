@@ -108,8 +108,8 @@ public extension Oracle {
         }
         for seed in base..<base + min(total, 5) {
             var scratch: [String: Int] = [:]
-            let first = try? await trace(generated(seed), reach: &scratch)
-            let second = try? await trace(generated(seed), reach: &scratch)
+            let first = await completedTrace(generated(seed), reach: &scratch)
+            let second = await completedTrace(generated(seed), reach: &scratch)
             if first != second { report.problems.append(.init(message: "\(name): seed \(seed) gave two different traces", replay: nil)) }
         }
         for (state, least) in Self.reach.sorted(by: { $0.key < $1.key }) where report.reach[state, default: 0] < least {
@@ -168,6 +168,12 @@ public extension Oracle {
 
     private static func failure(_ steps: [Step], mutant: Driver? = nil, reach: inout [String: Int]) async -> OracleFailure? {
         do { _ = try await trace(steps, mutant: mutant, reach: &reach); return nil } catch { return error }
+    }
+
+    /// The trace, or nil when a law breaks. (`do`/`catch`, not `try?`: Swift 6.1 crashes in IRGen on `try?` over an
+    /// async typed-throws call in a protocol extension.)
+    private static func completedTrace(_ steps: [Step], reach: inout [String: Int]) async -> [Observation]? {
+        do { return try await trace(steps, reach: &reach) } catch { return nil }
     }
 
     private static func generated(_ seed: UInt64) -> [Step] {
