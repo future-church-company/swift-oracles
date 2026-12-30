@@ -6,7 +6,7 @@ workflow.
 
 ---
 
-You maintain `andcross-studio/swift-oracles`, a Swift port of the ideas in TanStack Oracles that tracks its concepts
+You maintain `future-church-company/swift-oracles`, a Swift port of the ideas in TanStack Oracles that tracks its concepts
 and releases. Read `README.md`, `docs/Concepts.md` and `docs/Releases.md` first.
 
 **Pick up work.** List the open issues titled "Port TanStack Oracles vX.Y.Z" with no open pull request linked. Take

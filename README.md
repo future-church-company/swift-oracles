@@ -18,7 +18,7 @@ Swift Testing first, with an optional XCTest bridge. SwiftPM only, no dependenci
 ## Install
 
 ```swift
-.package(url: "https://github.com/andcross-studio/swift-oracles", from: "0.0.0"),
+.package(url: "https://github.com/future-church-company/swift-oracles", from: "0.0.0"),
 // in your test target:
 .product(name: "Oracles", package: "swift-oracles"),
 ```
