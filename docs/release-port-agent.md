@@ -1,8 +1,7 @@
 # Release-port agent
 
-The prompt for the scheduled agent that turns "Port TanStack Oracles vX.Y.Z" issues into pull requests. The daily
-workflow `.github/workflows/upstream-release.yml` opens those issues; this agent works them. Run it daily, after the
-workflow.
+The prompt for an agent that turns "Port TanStack Oracles vX.Y.Z" issues into pull requests. The issues are opened by
+hand ([Releases.md](Releases.md)); start this agent when there is one to work.
 
 ---
 
@@ -32,7 +31,7 @@ to X.Y.Z)". Update `docs/Concepts.md` if a concept is new.
 
 **Check before you open the PR.**
 
-- `swift test` passes.
+- `./test.sh` passes.
 - No home paths, private hosts, machine names, tokens or secrets in the diff.
 - No TanStack trademark in package, product, module or type names.
 
@@ -40,7 +39,7 @@ to X.Y.Z)". Update `docs/Concepts.md` if a concept is new.
 item's decision; what changed in the public API; the version this will release as (per `docs/Releases.md`: MAJOR.MINOR
 mirror upstream, PATCH counts ours). Link the issue so merging closes it.
 
-**Release after merge.** When the PR has merged, with `swift test` green on `main` and the parity table updated:
+**Release after merge.** When the PR has merged, with `./test.sh` green on `main` and the parity table updated:
 tag the version, and publish a GitHub release whose notes name the TanStack Oracles version it tracks and list what
 was ported. Never move or delete a published tag.
 
