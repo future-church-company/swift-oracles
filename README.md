@@ -134,8 +134,10 @@ return an `OracleReport`, so any harness can judge them.
 ## Parity with TanStack Oracles
 
 Tracks TanStack Oracles 0.0 (synced to 0.0.1). Our MAJOR.MINOR follows theirs, and our PATCH counts on its own
-([docs/Releases.md](docs/Releases.md)). Each upstream release opens a "Port TanStack Oracles vX.Y.Z" issue, and this
-table changes with it.
+([docs/Releases.md](docs/Releases.md)). Nothing watches for upstream releases: a port starts
+when somebody opens a "Port TanStack Oracles vX.Y.Z" issue, and this table changes with it.
+
+Run `./test.sh` before you merge.
 
 | Concept | Status |
 |---|---|
